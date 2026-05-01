@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSense AI | Smart Debugger</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand p-4">
+                <h4 class="fw-800 m-0"><i class="bi bi-robot text-primary"></i> Code<span class="text-primary">Sense</span></h4>
+            </div>
+            <nav class="side-nav">
+                <button class="nav-item active" id="nav-analyze" onclick="showTab('analyze')">
+                    <i class="bi bi-code-square"></i> AI Editor
+                </button>
+                <button class="nav-item" id="nav-history" onclick="showTab('history')">
+                    <i class="bi bi-clock-history"></i> History
+                </button>
+            </nav>
+            <div class="p-4 mt-auto">
+                <div class="upgrade-card">
+                    <p class="small mb-2 fw-bold">Free Plan</p>
+                    <div class="progress mb-2" style="height: 6px;">
+                        <div class="progress-bar bg-primary" style="width: 70%"></div>
+                    </div>
+                    <span class="x-small text-muted">7/10 daily limits used</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar d-flex justify-content-between align-items-center px-4">
+                <div class="d-flex align-items-center gap-2">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item small text-muted">Projects</li>
+                            <li class="breadcrumb-item small fw-bold active">Code Analysis</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="d-flex gap-3 align-items-center">
+                    <select id="modeSelect" class="mode-dropdown">
+                        <option value="Beginner">Beginner Mode</option>
+                        <option value="Simple">Simple Mode</option>
+                        <option value="Interview">Professional</option>
+                    </select>
+                    <button class="btn btn-sm btn-light border rounded-circle"><i class="bi bi-person"></i></button>
+                </div>
+            </header>
+
+            <div class="content-wrapper p-4">
+                <!-- ANALYZE SECTION -->
+                <section id="analyze-tab">
+                    <div class="row g-4">
+                        <div class="col-xl-7">
+                            <div class="editor-container">
+                                <div class="editor-header d-flex justify-content-between px-3 py-2">
+                                    <span class="text-muted small fw-medium">main_logic.py</span>
+                                    <div class="d-flex gap-1">
+                                        <span class="dot red"></span>
+                                        <span class="dot yellow"></span>
+                                        <span class="dot green"></span>
+                                    </div>
+                                </div>
+                                <textarea id="codeInput" class="main-editor" placeholder="Paste your code here..."></textarea>
+                                <div class="editor-footer p-3 d-flex justify-content-end gap-2 border-top">
+                                    <button onclick="processAI('optimize')" class="btn-action outline">Optimize</button>
+                                    <button onclick="processAI('analyze')" class="btn-action primary">Analyze & Fix</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-5">
+                            <div id="loading" class="d-none text-center py-5">
+                                <div class="spinner-border text-primary mb-3" role="status"></div>
+                                <p class="text-muted small">AI is inspecting your logic...</p>
+                            </div>
+
+                            <div id="resultArea" class="d-none">
+                                <div class="result-card p-4">
+                                    <div id="badgeContainer" class="mb-3 d-flex gap-2"></div>
+                                    <h6 class="section-label">Explanation</h6>
+                                    <p id="explanationText" class="text-muted small mb-4"></p>
+                                    
+                                    <h6 class="section-label">Fixed Code</h6>
+                                    <div class="code-output-box position-relative">
+                                        <pre id="fixedCodeBlock" class="m-0"></pre>
+                                        <button class="copy-button" onclick="copyCode()"><i class="bi bi-copy"></i></button>
+                                    </div>
+
+                                    <div class="tip-card mt-4">
+                                        <div class="d-flex gap-2 align-items-start">
+                                            <i class="bi bi-lightbulb text-warning"></i>
+                                            <div>
+                                                <p class="small mb-0 fw-bold">Pro Tip</p>
+                                                <p id="tipText" class="x-small text-muted mb-0"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HISTORY SECTION -->
+                <section id="history-tab" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold">Recent History</h4>
+                        <button class="btn btn-sm btn-outline-danger px-3 rounded-pill" onclick="clearHistory()">Clear History</button>
+                    </div>
+                    <div id="historyList" class="row g-3"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
